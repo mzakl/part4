@@ -49,9 +49,6 @@ function binarySearch(searchArray, target) {
   });
   console.log(`Sorted Array for Binary Search:`);
   console.log(sortedArrayA);
-  // Set the found value to -1 (not found)
-  // If found >= 0, the target was found.
-  let found = -1;
   // init the start and end points
   let start = 0;
   let end = sortedArrayA.length - 1;
@@ -59,11 +56,13 @@ function binarySearch(searchArray, target) {
   while (start <= end) {
     // Find the mid index
     let mid = Math.floor((start + end) / 2);
+
     // Test if the element is present at the mid.
     if (sortedArrayA[mid].id === target) {
-      found = mid;
-      break;
-    } else if (sortedArrayA[mid].id < target) {
+      return sortedArray[mid];
+    }
+
+    if (sortedArrayA[mid].id < target) {
       // look in the right half
       start = mid + 1;
     } else {
@@ -71,10 +70,10 @@ function binarySearch(searchArray, target) {
       end = mid - 1;
     }
   } // End While
-  return sortedArrayA[found];
+  return null;
 }
 
-let movieId = 5;
+let movieId = 20;
 let result = binarySearch(movies, movieId);
 
 //Output results
