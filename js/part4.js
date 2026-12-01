@@ -40,7 +40,7 @@ const movies = [
 // ********* Binary Search **********
 // Create the search function.
 // Parameter: array to search and key to be found
-// returns: the index of the element or -1 if not found
+// returns: array element if target is found, or null if not found
 function binarySearch(searchArray, target) {
   // binarySeach works only on sorted arrays.
   // Therefore, first thing to do is sort the array.
@@ -71,15 +71,16 @@ function binarySearch(searchArray, target) {
       end = mid - 1;
     }
   } // End While
-  return found;
+  return sortedArrayA[found];
 }
 
-let movieId = 20;
-result = binarySearch(movies, movieId);
+let movieId = 5;
+let result = binarySearch(movies, movieId);
 
 //Output results
-if (result == -1) {
+if (result === null) {
   console.log(`The movie with id ${movieId} was not found`);
 } else {
-  console.log(`The movie with id ${movieId} was found at index ${result}`);
+  console.log(`The movie id ${movieId} corresponds to:`);
+  console.log(result);
 }
